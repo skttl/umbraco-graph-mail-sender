@@ -11,7 +11,7 @@ def verify(package, version):
     if not match:
         raise ValueError("Expected a 13.x.x, 17.x.x, 18.x.x or 19.x.x version with an optional prerelease suffix")
     major = int(match[1])
-    minimum = "19.0.0-rc1" if major == 19 else f"{major}.0.0"
+    minimum = f"{major}.0.0"
     expected_range = f"[{minimum},{major + 1}.0.0)"
     package_id = "Umbraco.Community.GraphMailSender"
     with zipfile.ZipFile(package) as archive:
